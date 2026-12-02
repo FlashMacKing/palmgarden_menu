@@ -20,6 +20,7 @@ async function loadQr(): Promise<typeof import('qrcode')> {
   imports: [LogoComponent, FrondComponent, RouterLink],
   templateUrl: './qr.component.html',
   styleUrl: './qr.component.scss',
+  host: { '[class.card-only]': 'cardOnly()' },
 })
 export class QrComponent {
   private readonly sanitizer = inject(DomSanitizer);
@@ -28,11 +29,15 @@ export class QrComponent {
 
   readonly url = signal('');
   readonly svg = signal<SafeHtml | null>(null);
+  readonly cardOnly = signal(false);
 
   constructor() {
     afterNextRender(() => {
-      // Default to the address this app is served from, e.g. https://palmgarden.tn/
-      this.zone.run(() => this.update(new URL('.', document.baseURI).href));
+      // ?url=… sets the menu address; otherwise use the address this app is served from.
+      // ?card=1 shows only the table card (used to export it as an image).
+      const params = new URLSearchParams(location.search);
+      this.cardOnly.set(params.get('card') === '1');
+      this.zone.run(() => this.update(params.get('url') || new URL('.', document.baseURI).href));
     });
   }
 

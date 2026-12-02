@@ -63,21 +63,13 @@ export const HAPPY_HOUR = {
   end: 20,
   groups: [
     {
-      id: 'bieres',
-      title: 'Bières',
-      items: [
-        { name: 'Celtia', price: 5.5 },
-        { name: "Beck's", price: 6.5 },
-        { name: 'Heineken', price: 6.5 },
-        { name: 'Amstel', price: 6.5 },
-      ],
-    },
-    {
       id: 'seaux',
       title: 'Seaux',
       items: [
         { name: 'Seau Celtia', note: '10 bouteilles', price: 55 },
-        { name: "Seau Beck's ou Heineken", note: '10 bouteilles', price: 65 },
+        { name: "Seau Becks", note: '10 bouteilles', price: 65 },
+        { name: "Seau Heineken", note: '10 bouteilles', price: 65 },
+        { name: "Seau Amstel", note: '10 bouteilles', price: 65 },
       ],
     },
     {
@@ -116,7 +108,7 @@ export const MENU: MenuSection[] = [
         items: [
           { name: 'Celtia', prices: p(7) },
           { name: 'Amstel', prices: p(8) },
-          { name: "Beck's", prices: p(8) },
+          { name: "Becks", prices: p(8) },
           { name: 'Heineken', prices: p(8) },
         ],
       },

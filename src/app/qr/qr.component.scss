@@ -104,3 +104,11 @@
   .page { display: block; padding: 0; }
   .card { box-shadow: none; margin: 0 auto; border: 1px solid #ddd; }
 }
+
+/* ?card=1: the card alone, edge to edge, for exporting as an image */
+:host(.card-only) {
+  min-height: 0;
+  .controls { display: none; }
+  .page { display: block; max-width: none; padding: 0; }
+  .card { position: fixed; left: 0; top: 0; width: 400px; margin: 0; border-radius: 0; box-shadow: none; }
+}

@@ -36,22 +36,73 @@ export const CURRENCY = 'DT';
 
 export const CORKAGE_FEE = 200;
 
+/** One happy-hour line: only the happy-hour price is ever shown to guests. */
+export interface HappyItem {
+  name: string;
+  note?: string;
+  price: number;
+}
+
+export interface HappyGroup {
+  id: 'bieres' | 'seaux' | 'vins' | 'spiritueux';
+  title: string;
+  note?: string;
+  items: HappyItem[];
+}
+
 /**
- * Happy hour. Set `enabled: false` to switch it off everywhere (menu banner
- * and the /happy-hour page). Discounted prices only appear on /happy-hour. `hours` is shown as-is, e.g. 'de 12h à 20h'.
+ * Happy hour (source: "Happy Hours Palm Garden – de 12h à 20h" price sheet).
+ * Set `enabled: false` to hide the menu banner and the /happy-hour offer.
+ * `start`/`end` are hours in the guest's local time, used for the live countdown.
+ * Purchase costs and discount rates from the sheet are internal and stay out of this file.
  */
 export const HAPPY_HOUR = {
   enabled: true,
-  categoryId: 'bieres',
-  discount: 1.5,
-  hours: 'de 12h à 20h' as string,
+  hours: 'de 12h à 20h',
+  start: 12,
+  end: 20,
+  groups: [
+    {
+      id: 'bieres',
+      title: 'Bières',
+      items: [
+        { name: 'Celtia', price: 5.5 },
+        { name: "Beck's", price: 6.5 },
+        { name: 'Heineken', price: 6.5 },
+        { name: 'Amstel', price: 6.5 },
+      ],
+    },
+    {
+      id: 'seaux',
+      title: 'Seaux',
+      items: [
+        { name: 'Seau Celtia', note: '10 bouteilles', price: 55 },
+        { name: "Seau Beck's ou Heineken", note: '10 bouteilles', price: 65 },
+      ],
+    },
+    {
+      id: 'vins',
+      title: 'Vins',
+      note: 'La bouteille',
+      items: [
+        { name: 'Magon Rouge', price: 45 },
+        { name: 'Magon Blanc', price: 40 },
+        { name: 'Magon Rosé', price: 40 },
+      ],
+    },
+    {
+      id: 'spiritueux',
+      title: 'Spiritueux',
+      note: 'La bouteille',
+      items: [
+        { name: 'Smirnoff', note: '1L', price: 220 },
+        { name: 'Smirnoff', note: '½L', price: 120 },
+        { name: 'Absolut', note: '20cl', price: 60 },
+        { name: 'Red Label', note: '20cl', price: 65 },
+      ],
+    },
+  ] as HappyGroup[],
 };
-
-/** Happy-hour price for an item in `categoryId`, or null when no offer applies. */
-export function happyPrice(categoryId: string, value: number): number | null {
-  if (!HAPPY_HOUR.enabled || categoryId !== HAPPY_HOUR.categoryId) return null;
-  return Math.max(0, value - HAPPY_HOUR.discount);
-}
 
 export const MENU: MenuSection[] = [
   {
@@ -199,6 +250,23 @@ export const MENU: MenuSection[] = [
     id: 'food',
     title: 'Cuisine',
     categories: [
+      {
+        id: 'specialites',
+        title: 'Nos Spécialités',
+        subtitle: 'Notre sélection',
+        items: [
+          { name: 'Pâtes au poisson', prices: p(15) },
+          { name: 'Merlan doré', prices: p(15) },
+          { name: 'Crevettes à la mexicaine', prices: p(15) },
+          { name: 'Merguez à la mexicaine', prices: p(15) },
+          { name: 'Sardines grillées ou en filet', prices: p(10) },
+          { name: 'Crevettes sautées, grillées ou panées', prices: p(15) },
+          { name: 'Cuisse de poulet au four', prices: p(13) },
+          { name: 'Escalope panée au fromage', prices: p(15) },
+          { name: 'Joue de raie sautée ou panée', prices: p(15) },
+          { name: 'Friture de rouget', prices: p(15) },
+        ],
+      },
       {
         id: 'tapas',
         title: 'Tapas',

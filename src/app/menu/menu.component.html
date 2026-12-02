@@ -99,7 +99,6 @@
           [attr.href]="'#' + c.id"
           [attr.data-cat]="c.id"
           [class.is-active]="c.id === activeCategory()"
-          [class.chip--hh]="hh.enabled && c.id === hh.categoryId"
           (click)="goToCategory(c.id, $event)">
           {{ c.title }}
         </a>
@@ -140,13 +139,13 @@
             </span>
             <span class="hh-banner__text">
               <strong>Happy hour aujourd’hui</strong>
-              <span>Sur toutes les bières{{ hh.hours ? ', ' + hh.hours : '' }}. Touchez pour voir les prix.</span>
+              <span>Bières, seaux, vins et spiritueux, {{ hh.hours }}. Touchez pour voir les prix.</span>
             </span>
             <svg class="hh-banner__go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
           </a>
         }
         @for (c of section().categories; track c.id) {
-          <section class="cat" [id]="c.id" [class.cat--hh]="hh.enabled && c.id === hh.categoryId">
+          <section class="cat" [id]="c.id">
             <header class="cat__head">
               <h2 class="cat__title">
                 {{ c.title }}

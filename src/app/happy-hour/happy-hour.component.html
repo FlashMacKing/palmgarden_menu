@@ -21,75 +21,160 @@
       </h1>
 
       <div class="stage">
-        <svg class="glass" viewBox="0 0 160 240" aria-hidden="true" [class.is-clink]="cheers() % 2 === 1" [class.is-clink2]="cheers() > 0 && cheers() % 2 === 0">
+        <!-- Three glasses rise, fill one after another, then lean in and clink. -->
+        <svg
+          class="trio"
+          viewBox="0 0 320 214"
+          aria-hidden="true"
+          [class.is-c1]="cheers() % 2 === 1"
+          [class.is-c2]="cheers() > 0 && cheers() % 2 === 0"
+          [class.is-intro]="cheers() === 0">
           <defs>
-            <clipPath id="hh-glass-inside">
-              <path d="M24 44h112l-12 176a8 8 0 0 1-8 7H44a8 8 0 0 1-8-7Z" />
-            </clipPath>
+            <clipPath id="hh-wine-bowl"><path d="M38 34h64c0 52-12 80-32 86-20-6-32-34-32-86Z" /></clipPath>
+            <clipPath id="hh-pint"><path d="M124 22h72l-8 172a7 7 0 0 1-7 6h-42a7 7 0 0 1-7-6Z" /></clipPath>
+            <clipPath id="hh-tumbler"><path d="M214 104h72l-6 88a7 7 0 0 1-7 6h-46a7 7 0 0 1-7-6Z" /></clipPath>
             <linearGradient id="hh-beer" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#ffd166" />
-              <stop offset="1" stop-color="#e98a15" />
+              <stop offset="0" stop-color="#ffd166" /><stop offset="1" stop-color="#e98a15" />
+            </linearGradient>
+            <linearGradient id="hh-wine" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d4325c" /><stop offset="1" stop-color="#7a0f2e" />
+            </linearGradient>
+            <linearGradient id="hh-spirit" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="rgba(214,240,255,.75)" /><stop offset="1" stop-color="rgba(150,205,235,.55)" />
             </linearGradient>
           </defs>
-          <g clip-path="url(#hh-glass-inside)">
-            <g class="beer">
-              <rect x="0" y="70" width="160" height="200" fill="url(#hh-beer)" />
-              @for (b of glassBubbles; track $index) {
-                <circle class="bubble" [attr.cx]="38 + (($index * 37) % 86)" cy="225" [attr.r]="1.6 + ($index % 3)" [style.--b]="$index" />
-              }
+
+          <!-- wine -->
+          <g class="g g--wine">
+            <g clip-path="url(#hh-wine-bowl)">
+              <g class="liq liq--wine"><path d="M20 66q25-6 50 0t60 0V140H20Z" fill="url(#hh-wine)" /></g>
+            </g>
+            <path class="outline" d="M38 34h64c0 52-12 80-32 86-20-6-32-34-32-86Z" />
+            <path class="outline" d="M70 120v58M50 186q20-8 40 0" />
+            <path class="shine" d="M48 44q0 34 10 56" />
+          </g>
+
+          <!-- beer -->
+          <g class="g g--beer">
+            <g clip-path="url(#hh-pint)">
+              <g class="liq liq--beer">
+                <rect x="110" y="46" width="100" height="170" fill="url(#hh-beer)" />
+                @for (b of beerBubbles; track $index) {
+                  <circle class="bubble" [attr.cx]="136 + (($index * 23) % 50)" cy="196" [attr.r]="1.6 + ($index % 3)" [style.--b]="$index" />
+                }
+              </g>
+            </g>
+            <g class="foam">
+              <circle cx="134" cy="34" r="14" /><circle cx="152" cy="27" r="16" /><circle cx="172" cy="28" r="15" />
+              <circle cx="190" cy="34" r="13" /><circle cx="160" cy="40" r="17" />
+            </g>
+            <path class="outline" d="M124 22h72l-8 172a7 7 0 0 1-7 6h-42a7 7 0 0 1-7-6Z" />
+            <path class="shine" d="M138 44l6 136" />
+          </g>
+
+          <!-- spirit on the rocks -->
+          <g class="g g--spirit">
+            <g clip-path="url(#hh-tumbler)">
+              <g class="liq liq--spirit">
+                <rect x="200" y="132" width="100" height="80" fill="url(#hh-spirit)" />
+              </g>
+              <g class="ice">
+                <rect class="cube cube--1" x="226" y="124" width="22" height="22" rx="5" />
+                <rect class="cube cube--2" x="250" y="134" width="20" height="20" rx="5" />
+              </g>
+            </g>
+            <path class="outline" d="M214 104h72l-6 88a7 7 0 0 1-7 6h-46a7 7 0 0 1-7-6Z" />
+            <g class="lime">
+              <circle cx="282" cy="104" r="15" fill="#8bc34a" />
+              <circle cx="282" cy="104" r="11.5" fill="#dcedc8" />
+              <path d="M282 92.5v23M270.5 104h23M274 96l16 16M290 96l-16 16" stroke="#9ccc65" stroke-width="1.4" />
             </g>
           </g>
-          <g class="foam">
-            <circle cx="40" cy="58" r="17" />
-            <circle cx="64" cy="50" r="20" />
-            <circle cx="92" cy="52" r="19" />
-            <circle cx="118" cy="57" r="17" />
-            <circle cx="80" cy="64" r="22" />
-            <path class="drip" d="M128 60c4 10 4 20 0 26-4-6-4-16 0-26Z" />
+
+          <!-- sparkle at the clink -->
+          <g class="sparks">
+            @for (s of sparks; track $index) {
+              <line x1="160" y1="6" x2="160" y2="-8" [style.--k]="$index" />
+            }
           </g>
-          <path class="glass__outline" d="M24 44h112l-12 176a8 8 0 0 1-8 7H44a8 8 0 0 1-8-7Z" />
-          <path class="glass__shine" d="M42 64l8 140" />
         </svg>
 
         <div class="stamp" aria-hidden="true">
           <svg viewBox="0 0 120 120">
             <defs><path id="hh-stamp-ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs>
             <circle cx="60" cy="60" r="58" class="stamp__disc" />
-            <text class="stamp__ring"><textPath href="#hh-stamp-ring">TOUTES LES BIÈRES ✦ PRIX HAPPY HOUR ✦ </textPath></text>
+            <text class="stamp__ring"><textPath href="#hh-stamp-ring">BIÈRES ✦ VINS ✦ SPIRITUEUX ✦ SEAUX ✦ </textPath></text>
           </svg>
-          <span class="stamp__value stamp__value--icon">🍺</span>
+          <span class="stamp__hours">{{ hh.start }}h<small>{{ hh.end }}h</small></span>
         </div>
       </div>
 
+      <p class="status" [class.is-live]="status()?.kind === 'live'" [class.is-off]="status() && status()?.kind !== 'live'" aria-live="polite">
+        @if (status(); as st) {
+          <span class="status__dot" aria-hidden="true"></span>{{ st.text }}
+        } @else {
+          Tous les jours {{ hh.hours }}
+        }
+      </p>
+
       <p class="lede">
-        Aujourd’hui{{ hh.hours ? ' ' + hh.hours : '' }}, profitez de nos <strong>prix happy hour</strong> sur toutes les bières.
+        Bières, seaux, vins et spiritueux à <strong>prix happy hour</strong>, {{ hh.hours }}.
       </p>
     </section>
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
         @for (t of ticker; track $index) {
-          <span>Happy hour</span><b>Toutes les bières</b>@if (hh.hours) { <i>✦</i><span>{{ hh.hours }}</span> }<i>✦</i>
+          <span>Happy hour</span><b>{{ hh.hours }}</b><span>Bières</span><i>✦</i><span>Vins</span><i>✦</i><span>Spiritueux</span><i>✦</i>
         }
       </div>
     </div>
 
     <section class="deals" aria-labelledby="deals-title">
-      <h2 id="deals-title" class="deals__title">Les bières en happy hour</h2>
-      <ul class="deals__list">
-        @for (d of deals; track d.name; let i = $index) {
-          <li class="deal" [style.--i]="i">
-            <span class="deal__name">{{ d.name }}</span>
-            <span class="deal__prices">
-              <span class="deal__now"><b>{{ int(d.now) }}</b>{{ dec(d.now) }} <small>DT</small></span>
-            </span>
-          </li>
+      <h2 id="deals-title" class="deals__title">Les prix happy hour</h2>
+
+      <div class="filters" role="tablist" aria-label="Filtrer les offres">
+        <button type="button" role="tab" class="filter" [class.is-on]="filter() === 'all'" [attr.aria-selected]="filter() === 'all'" (click)="setFilter('all')">Tout</button>
+        @for (g of groups; track g.id) {
+          <button type="button" role="tab" class="filter" [class.is-on]="filter() === g.id" [attr.aria-selected]="filter() === g.id" (click)="setFilter(g.id)">{{ g.title }}</button>
         }
-      </ul>
+      </div>
+
+      @for (key of [filter()]; track key) {
+        <div class="groups">
+          @for (g of shown(); track g.id; let gi = $index) {
+            <section class="group" [style.--g]="gi">
+              <header class="group__head">
+                <span class="group__icon" aria-hidden="true">
+                  @switch (g.id) {
+                    @case ('bieres') { <svg viewBox="0 0 24 24"><path d="M5 7h10v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7Zm10 3h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M5 7a3 3 0 0 1 3-3 3 3 0 0 1 4 0 3 3 0 0 1 3 3" /></svg> }
+                    @case ('seaux') { <svg viewBox="0 0 24 24"><path d="M4 9h16l-2 11a1.5 1.5 0 0 1-1.5 1.2h-9A1.5 1.5 0 0 1 6 20L4 9Zm4 0V4m4 5V3m4 6V5" /></svg> }
+                    @case ('vins') { <svg viewBox="0 0 24 24"><path d="M7 3h10c0 6-2 9-5 10-3-1-5-4-5-10Zm5 10v7m-4 1h8M7.5 7h9" /></svg> }
+                    @default { <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.4 11.2A2 2 0 0 1 15.6 21H8.4a2 2 0 0 1-2-1.8L5 8Zm4 4h3v3H9zM13 13h3v3h-3z" /></svg> }
+                  }
+                </span>
+                <h3 class="group__title">{{ g.title }}</h3>
+                @if (g.note) { <span class="group__note">{{ g.note }}</span> }
+              </header>
+              <ul class="deals__list">
+                @for (d of g.items; track d.name + d.note; let i = $index) {
+                  <li class="deal" [style.--i]="i">
+                    <span class="deal__name">
+                      {{ d.name }}
+                      @if (d.note) { <small>{{ d.note }}</small> }
+                    </span>
+                    <span class="deal__now"><b>{{ int(d.price) }}</b>{{ dec(d.price) }} <small>DT</small></span>
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+        </div>
+      }
 
       <div class="actions">
         <button type="button" class="btn btn--cheers" (click)="toast()">
-          <span class="btn__icon" aria-hidden="true">🍻</span>
+          <span class="btn__icon" aria-hidden="true">🥂</span>
           Santé !
           @for (b of bursts(); track b.id) {
             <span class="burst" aria-hidden="true">

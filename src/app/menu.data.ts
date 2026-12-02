@@ -66,10 +66,10 @@ export const HAPPY_HOUR = {
       id: 'seaux',
       title: 'Seaux',
       items: [
-        { name: 'Seau Celtia', note: '10 bouteilles', price: 55 },
-        { name: "Seau Becks", note: '10 bouteilles', price: 65 },
-        { name: "Seau Heineken", note: '10 bouteilles', price: 65 },
-        { name: "Seau Amstel", note: '10 bouteilles', price: 65 },
+        { name: 'Seau Celtia', note: '10 bouteilles', price: 50 },
+        { name: "Seau Becks", note: '10 bouteilles', price: 60 },
+        { name: "Seau Heineken", note: '10 bouteilles', price: 60 },
+        { name: "Seau Amstel", note: '10 bouteilles', price: 60 },
       ],
     },
     {

@@ -131,6 +131,8 @@ export const MENU: MenuSection[] = [
           { name: 'Magon Blanc', prices: p(55) },
           { name: 'Magon Rouge', prices: p(60) },
           { name: 'Vieux Magon', prices: p(80) },
+          { name: 'Magnifique Rosé', prices: p(65) },
+          { name: 'Magnifique Rouge', prices: p(65) },          
           { name: 'Jour et Nuit Rosé', prices: p(70) },
           { name: 'Jour et Nuit Blanc', prices: p(70) },
           { name: 'Désiré', prices: p(70) },

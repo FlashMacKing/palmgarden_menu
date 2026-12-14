@@ -273,7 +273,7 @@ export const MENU: MenuSection[] = [
           { name: 'Calamars dorés', prices: p(30) },
           { name: 'Assiette de fromage', prices: p(22) },
           { name: 'Assiette de fruits', prices: p(20) },
-          { name: 'Assiette de frites', prices: p(10) },
+          { name: 'Assiette de frites', prices: p(8) },
           { name: 'Chips', prices: p(5) },
         ],
       },
